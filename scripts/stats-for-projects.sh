@@ -27,4 +27,10 @@ for owner_repo in "${repo_array[@]}"; do
     echo "$repo_link,$total_issue_count,$star_count" >> "$CSV_FILE"
 done
 
+# Sort the CSV by star count (3rd column) in descending order, keeping the header
+TEMP_FILE=$(mktemp)
+head -n 1 "$CSV_FILE" > "$TEMP_FILE"
+tail -n +2 "$CSV_FILE" | sort -t',' -k3 -nr >> "$TEMP_FILE"
+mv "$TEMP_FILE" "$CSV_FILE"
+
 echo "CSV file created: $CSV_FILE"
